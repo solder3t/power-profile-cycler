@@ -8,6 +8,7 @@ import { ExtensionPreferences, gettext as _ } from 'resource:///org/gnome/Shell/
 const EXTENSION_SCHEMA_ID = 'power-profile-cycler@solder3t';
 const KEYBOARD_SHORTCUT_KEY = 'keyboard-shortcut';
 const SHOW_OSD_KEY = 'show-osd';
+const ShortcutLabel = Adw.ShortcutLabel ?? Gtk.ShortcutLabel;
 
 const ShortcutButton = GObject.registerClass({
     GTypeName: 'PowerProfileCyclerShortcutButton',
@@ -20,7 +21,7 @@ const ShortcutButton = GObject.registerClass({
 
         this._settings = settings;
         this._settingsKey = settingsKey;
-        this._label = new Gtk.ShortcutLabel({
+        this._label = new ShortcutLabel({
             disabled_text: _('New accelerator...'),
             valign: Gtk.Align.CENTER,
         });

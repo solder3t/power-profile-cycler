@@ -252,7 +252,10 @@ export default class PowerProfileCyclerExtension extends Extension {
             let label = this._getProfileDisplayName(profile);
             let monitorIndex = Main.layoutManager.primaryIndex;
 
-            Main.osdWindowManager.showOne(monitorIndex, icon, label, null);
+            if (Main.osdWindowManager.showOne)
+                Main.osdWindowManager.showOne(monitorIndex, icon, label, null);
+            else
+                Main.osdWindowManager.show(monitorIndex, icon, label, null);
         } catch (e) {
             console.error(`Error showing power profile OSD: ${e}`);
         }

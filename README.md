@@ -11,7 +11,7 @@ A GNOME Shell extension that cycles through power profiles with a keyboard short
 
 ## Requirements
 
-- GNOME Shell 49 or 50
+- GNOME Shell 48, 49, 50, or 51
 - `power-profiles-daemon` (or a compatible daemon like `tuned` providing `tuned-ppd`)
 
 ## Installation
